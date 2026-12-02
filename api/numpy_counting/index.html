@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1871,7 +1871,7 @@ the fast packing path over the slower NumPy <code>unique</code> path.</p>
 <a href="#causaliq_data.numpy_counting.combinations_from_binning" class="headerlink" title="Permanent link">&para;</a></h3>
 <div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">combinations_from_binning</span><span class="p">(</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n"><a class="autorefs autorefs-internal" title="sample_cols (causaliq_data.numpy_counting.combinations_from_binning(sample_cols))" href="#causaliq_data.numpy_counting.combinations_from_binning(sample_cols)">sample_cols</a></span><span class="p">:</span> <span class="n"><span title="numpy.ndarray">ndarray</span></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-internal" title="num_vals (causaliq_data.numpy_counting.combinations_from_binning(num_vals))" href="#causaliq_data.numpy_counting.combinations_from_binning(num_vals)">num_vals</a></span><span class="p">:</span> <span class="n"><span title="numpy.ndarray">ndarray</span></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-internal" title="n_reqd (causaliq_data.numpy_counting.combinations_from_binning(n_reqd))" href="#causaliq_data.numpy_counting.combinations_from_binning(n_reqd)">n_reqd</a></span><span class="p">:</span> <span class="n"><span title="int">int</span></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-internal" title="minlength (causaliq_data.numpy_counting.combinations_from_binning(minlength))" href="#causaliq_data.numpy_counting.combinations_from_binning(minlength)">minlength</a></span><span class="p">:</span> <span class="n"><span title="int">int</span></span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="typing.Tuple">Tuple</span></span><span class="p">[</span><span class="n"><span title="numpy.ndarray">ndarray</span></span><span class="p">,</span> <span class="n"><span title="numpy.ndarray">ndarray</span></span><span class="p">]</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="tuple">tuple</span></span><span class="p">[</span><span class="n"><span title="numpy.ndarray">ndarray</span></span><span class="p">,</span> <span class="n"><span title="numpy.ndarray">ndarray</span></span><span class="p">]</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents first">
@@ -1919,7 +1919,7 @@ the fast packing path over the slower NumPy <code>unique</code> path.</p>
 <p><span class="doc-section-title">Returns:</span></p>
     <ul>
         <li class="doc-section-item field-body">
-              <code><span title="typing.Tuple">Tuple</span>[<span title="numpy.ndarray">ndarray</span>, <span title="numpy.ndarray">ndarray</span>]</code>
+              <code><span title="tuple">tuple</span>[<span title="numpy.ndarray">ndarray</span>, <span title="numpy.ndarray">ndarray</span>]</code>
           –
           <div class="doc-md-description">
             <p>Tuple of unique value combinations and their counts.</p>
@@ -1943,7 +1943,7 @@ the fast packing path over the slower NumPy <code>unique</code> path.</p>
 <a href="#causaliq_data.numpy_counting.crosstab_counts" class="headerlink" title="Permanent link">&para;</a></h3>
 <div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">crosstab_counts</span><span class="p">(</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n"><a class="autorefs autorefs-internal" title="combos (causaliq_data.numpy_counting.crosstab_counts(combos))" href="#causaliq_data.numpy_counting.crosstab_counts(combos)">combos</a></span><span class="p">:</span> <span class="n"><span title="numpy.ndarray">ndarray</span></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-internal" title="combo_counts (causaliq_data.numpy_counting.crosstab_counts(combo_counts))" href="#causaliq_data.numpy_counting.crosstab_counts(combo_counts)">combo_counts</a></span><span class="p">:</span> <span class="n"><span title="numpy.ndarray">ndarray</span></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-internal" title="n_child_values (causaliq_data.numpy_counting.crosstab_counts(n_child_values))" href="#causaliq_data.numpy_counting.crosstab_counts(n_child_values)">n_child_values</a></span><span class="p">:</span> <span class="n"><span title="int">int</span></span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="typing.Tuple">Tuple</span></span><span class="p">[</span><span class="n"><span title="numpy.ndarray">ndarray</span></span><span class="p">,</span> <span class="n"><span title="numpy.ndarray">ndarray</span></span><span class="p">]</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="tuple">tuple</span></span><span class="p">[</span><span class="n"><span title="numpy.ndarray">ndarray</span></span><span class="p">,</span> <span class="n"><span title="numpy.ndarray">ndarray</span></span><span class="p">]</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents first">
@@ -1983,7 +1983,7 @@ the fast packing path over the slower NumPy <code>unique</code> path.</p>
 <p><span class="doc-section-title">Returns:</span></p>
     <ul>
         <li class="doc-section-item field-body">
-              <code><span title="typing.Tuple">Tuple</span>[<span title="numpy.ndarray">ndarray</span>, <span title="numpy.ndarray">ndarray</span>]</code>
+              <code><span title="tuple">tuple</span>[<span title="numpy.ndarray">ndarray</span>, <span title="numpy.ndarray">ndarray</span>]</code>
           –
           <div class="doc-md-description">
             <p>Tuple of counts matrix and unique parental combinations.</p>
@@ -2009,9 +2009,9 @@ the fast packing path over the slower NumPy <code>unique</code> path.</p>
 <div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">categorical_value_counts</span><span class="p">(</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n"><a class="autorefs autorefs-internal" title="sample (causaliq_data.numpy_counting.categorical_value_counts(sample))" href="#causaliq_data.numpy_counting.categorical_value_counts(sample)">sample</a></span><span class="p">:</span> <span class="n"><span title="numpy.ndarray">ndarray</span></span><span class="p">,</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n"><a class="autorefs autorefs-internal" title="categories (causaliq_data.numpy_counting.categorical_value_counts(categories))" href="#causaliq_data.numpy_counting.categorical_value_counts(categories)">categories</a></span><span class="p">:</span> <span class="n"><span title="numpy.ndarray">ndarray</span></span><span class="p">,</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n"><a class="autorefs autorefs-internal" title="nodes (causaliq_data.numpy_counting.categorical_value_counts(nodes))" href="#causaliq_data.numpy_counting.categorical_value_counts(nodes)">nodes</a></span><span class="p">:</span> <span class="n"><span title="typing.Tuple">Tuple</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n"><a class="autorefs autorefs-internal" title="orig_to_ext (causaliq_data.numpy_counting.categorical_value_counts(orig_to_ext))" href="#causaliq_data.numpy_counting.categorical_value_counts(orig_to_ext)">orig_to_ext</a></span><span class="p">:</span> <span class="n"><span title="typing.Dict">Dict</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n"><span title="str">str</span></span><span class="p">],</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="typing.Dict">Dict</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n"><span title="typing.Dict">Dict</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n"><span title="int">int</span></span><span class="p">]]</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n"><a class="autorefs autorefs-internal" title="nodes (causaliq_data.numpy_counting.categorical_value_counts(nodes))" href="#causaliq_data.numpy_counting.categorical_value_counts(nodes)">nodes</a></span><span class="p">:</span> <span class="n"><span title="tuple">tuple</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n"><a class="autorefs autorefs-internal" title="orig_to_ext (causaliq_data.numpy_counting.categorical_value_counts(orig_to_ext))" href="#causaliq_data.numpy_counting.categorical_value_counts(orig_to_ext)">orig_to_ext</a></span><span class="p">:</span> <span class="n"><span title="dict">dict</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n"><span title="str">str</span></span><span class="p">],</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="dict">dict</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n"><span title="dict">dict</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n"><span title="int">int</span></span><span class="p">]]</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents first">
@@ -2039,7 +2039,7 @@ the fast packing path over the slower NumPy <code>unique</code> path.</p>
         </li>
         <li class="doc-section-item field-body">
 <h4 id="causaliq_data.numpy_counting.categorical_value_counts(nodes)" class="doc doc-heading doc-heading-parameter">              <b><code>nodes</code></b>
-<a href="#causaliq_data.numpy_counting.categorical_value_counts(nodes)" class="headerlink" title="Permanent link">&para;</a></h4>              (<code><span title="typing.Tuple">Tuple</span>[<span title="str">str</span>, ...]</code>)
+<a href="#causaliq_data.numpy_counting.categorical_value_counts(nodes)" class="headerlink" title="Permanent link">&para;</a></h4>              (<code><span title="tuple">tuple</span>[<span title="str">str</span>, ...]</code>)
           –
           <div class="doc-md-description">
             <p>Internal (i.e. original) node names.</p>
@@ -2047,7 +2047,7 @@ the fast packing path over the slower NumPy <code>unique</code> path.</p>
         </li>
         <li class="doc-section-item field-body">
 <h4 id="causaliq_data.numpy_counting.categorical_value_counts(orig_to_ext)" class="doc doc-heading doc-heading-parameter">              <b><code>orig_to_ext</code></b>
-<a href="#causaliq_data.numpy_counting.categorical_value_counts(orig_to_ext)" class="headerlink" title="Permanent link">&para;</a></h4>              (<code><span title="typing.Dict">Dict</span>[<span title="str">str</span>, <span title="str">str</span>]</code>)
+<a href="#causaliq_data.numpy_counting.categorical_value_counts(orig_to_ext)" class="headerlink" title="Permanent link">&para;</a></h4>              (<code><span title="dict">dict</span>[<span title="str">str</span>, <span title="str">str</span>]</code>)
           –
           <div class="doc-md-description">
             <p>Map from original to external names.</p>
@@ -2059,7 +2059,7 @@ the fast packing path over the slower NumPy <code>unique</code> path.</p>
 <p><span class="doc-section-title">Returns:</span></p>
     <ul>
         <li class="doc-section-item field-body">
-              <code><span title="typing.Dict">Dict</span>[<span title="str">str</span>, <span title="typing.Dict">Dict</span>[<span title="str">str</span>, <span title="int">int</span>]]</code>
+              <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="dict">dict</span>[<span title="str">str</span>, <span title="int">int</span>]]</code>
           –
           <div class="doc-md-description">
             <p>Value counts for each categorical node.</p>
@@ -2174,10 +2174,10 @@ the fast packing path over the slower NumPy <code>unique</code> path.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "search.highlight", "search.share", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "search.highlight", "search.share", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

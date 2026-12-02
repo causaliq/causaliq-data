@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -961,7 +961,7 @@
   <a href="#set_orderorder-tuplestr-none" class="md-nav__link">
     <span class="md-ellipsis">
       
-        set_order(order: Tuple[str, ...]) -&gt; None
+        set_order(order: tuple[str, ...]) -&gt; None
       
     </span>
   </a>
@@ -972,7 +972,7 @@
   <a href="#get_order-tuplestr" class="md-nav__link">
     <span class="md-ellipsis">
       
-        get_order() -&gt; Tuple[str, ...]
+        get_order() -&gt; tuple[str, ...]
       
     </span>
   </a>
@@ -1008,10 +1008,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#randomise_namesseed-optionalint-none" class="md-nav__link">
+  <a href="#randomise_namesseed-int-none-none" class="md-nav__link">
     <span class="md-ellipsis">
       
-        randomise_names(seed: Optional[int]) -&gt; None
+        randomise_names(seed: int | None) -&gt; None
       
     </span>
   </a>
@@ -1180,10 +1180,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_generate_random_namesseed-optionalint-none" class="md-nav__link">
+  <a href="#_generate_random_namesseed-int-none-none" class="md-nav__link">
     <span class="md-ellipsis">
       
-        _generate_random_names(seed: Optional[int]) -&gt; None
+        _generate_random_names(seed: int | None) -&gt; None
       
     </span>
   </a>
@@ -1805,7 +1805,7 @@
   <a href="#set_orderorder-tuplestr-none" class="md-nav__link">
     <span class="md-ellipsis">
       
-        set_order(order: Tuple[str, ...]) -&gt; None
+        set_order(order: tuple[str, ...]) -&gt; None
       
     </span>
   </a>
@@ -1816,7 +1816,7 @@
   <a href="#get_order-tuplestr" class="md-nav__link">
     <span class="md-ellipsis">
       
-        get_order() -&gt; Tuple[str, ...]
+        get_order() -&gt; tuple[str, ...]
       
     </span>
   </a>
@@ -1852,10 +1852,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#randomise_namesseed-optionalint-none" class="md-nav__link">
+  <a href="#randomise_namesseed-int-none-none" class="md-nav__link">
     <span class="md-ellipsis">
       
-        randomise_names(seed: Optional[int]) -&gt; None
+        randomise_names(seed: int | None) -&gt; None
       
     </span>
   </a>
@@ -2024,10 +2024,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_generate_random_namesseed-optionalint-none" class="md-nav__link">
+  <a href="#_generate_random_namesseed-int-none-none" class="md-nav__link">
     <span class="md-ellipsis">
       
-        _generate_random_names(seed: Optional[int]) -&gt; None
+        _generate_random_names(seed: int | None) -&gt; None
       
     </span>
   </a>
@@ -2110,11 +2110,11 @@
 <p>The <code>Data</code> class serves as the abstract base class for all data adapters in CausalIQ Data. It extends the BNFit interface from causaliq-core and provides the foundation for the plug-in data adapter architecture.</p>
 <h2 id="class-definition">Class Definition<a class="headerlink" href="#class-definition" title="Permanent link">&para;</a></h2>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Data</span><span class="p">(</span><span class="n">BNFit</span><span class="p">):</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Top level data object that implements BNFit interface.</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="sd">"""Top level data object that implements BNFit interface.</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="sd">    Extends BNFit interface with additional methods needed for</span>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="sd">    causal structure learning algorithms.</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="sd">    &quot;&quot;&quot;</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="sd">    """</span>
 </span></code></pre></div>
 <h2 id="key-attributes">Key Attributes<a class="headerlink" href="#key-attributes" title="Permanent link">&para;</a></h2>
 <ul>
@@ -2126,21 +2126,21 @@
 </ul>
 <h2 id="core-methods">Core Methods<a class="headerlink" href="#core-methods" title="Permanent link">&para;</a></h2>
 <h3 id="node-order-management">Node Order Management<a class="headerlink" href="#node-order-management" title="Permanent link">&para;</a></h3>
-<h4 id="set_orderorder-tuplestr-none"><code>set_order(order: Tuple[str, ...]) -&gt; None</code><a class="headerlink" href="#set_orderorder-tuplestr-none" title="Permanent link">&para;</a></h4>
+<h4 id="set_orderorder-tuplestr-none"><code>set_order(order: tuple[str, ...]) -&gt; None</code><a class="headerlink" href="#set_orderorder-tuplestr-none" title="Permanent link">&para;</a></h4>
 <p>Sets the processing order of nodes to the specified sequence.</p>
 <p><strong>Arguments:</strong>
 - <code>order</code>: New processing order as a tuple of external node names</p>
 <p><strong>Raises:</strong>
 - <code>TypeError</code>: For invalid argument types
 - <code>ValueError</code>: If order contains invalid node names</p>
-<h4 id="get_order-tuplestr"><code>get_order() -&gt; Tuple[str, ...]</code><a class="headerlink" href="#get_order-tuplestr" title="Permanent link">&para;</a></h4>
+<h4 id="get_order-tuplestr"><code>get_order() -&gt; tuple[str, ...]</code><a class="headerlink" href="#get_order-tuplestr" title="Permanent link">&para;</a></h4>
 <p>Returns the current processing order using external node names.</p>
 <h4 id="randomise_orderseed-int-none"><code>randomise_order(seed: int) -&gt; None</code><a class="headerlink" href="#randomise_orderseed-int-none" title="Permanent link">&para;</a></h4>
 <p>Randomizes the processing order of nodes using the specified seed.</p>
 <p><strong>Arguments:</strong>
 - <code>seed</code>: Randomization seed (must be non-negative)</p>
 <h3 id="name-randomisation">Name Randomisation<a class="headerlink" href="#name-randomisation" title="Permanent link">&para;</a></h3>
-<h4 id="randomise_namesseed-optionalint-none"><code>randomise_names(seed: Optional[int]) -&gt; None</code><a class="headerlink" href="#randomise_namesseed-optionalint-none" title="Permanent link">&para;</a></h4>
+<h4 id="randomise_namesseed-int-none-none"><code>randomise_names(seed: int | None) -&gt; None</code><a class="headerlink" href="#randomise_namesseed-int-none-none" title="Permanent link">&para;</a></h4>
 <p>Randomizes node names for sensitivity testing. When <code>seed=None</code>, reverts to original names.</p>
 <p><strong>Arguments:</strong>
 - <code>seed</code>: Randomization seed or None to revert</p>
@@ -2176,18 +2176,18 @@
 <h2 id="type-system">Type System<a class="headerlink" href="#type-system" title="Permanent link">&para;</a></h2>
 <h3 id="datasettype-enumeration">DatasetType Enumeration<a class="headerlink" href="#datasettype-enumeration" title="Permanent link">&para;</a></h3>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">DatasetType</span><span class="p">(</span><span class="n">StrEnum</span><span class="p">):</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="n">CATEGORICAL</span> <span class="o">=</span> <span class="s2">&quot;categorical&quot;</span>  <span class="c1"># All categorical variables</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">CONTINUOUS</span> <span class="o">=</span> <span class="s2">&quot;continuous&quot;</span>    <span class="c1"># All float variables  </span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">MIXED</span> <span class="o">=</span> <span class="s2">&quot;mixed&quot;</span>             <span class="c1"># Mixed categorical and numeric</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="n">CATEGORICAL</span> <span class="o">=</span> <span class="s2">"categorical"</span>  <span class="c1"># All categorical variables</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">CONTINUOUS</span> <span class="o">=</span> <span class="s2">"continuous"</span>    <span class="c1"># All float variables  </span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">MIXED</span> <span class="o">=</span> <span class="s2">"mixed"</span>             <span class="c1"># Mixed categorical and numeric</span>
 </span></code></pre></div>
 <h3 id="variabletype-enumeration">VariableType Enumeration<a class="headerlink" href="#variabletype-enumeration" title="Permanent link">&para;</a></h3>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">VariableType</span><span class="p">(</span><span class="n">StrEnum</span><span class="p">):</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="n">INT16</span> <span class="o">=</span> <span class="s2">&quot;int16&quot;</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="n">INT32</span> <span class="o">=</span> <span class="s2">&quot;int32&quot;</span> 
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="n">INT64</span> <span class="o">=</span> <span class="s2">&quot;int64&quot;</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">FLOAT32</span> <span class="o">=</span> <span class="s2">&quot;float32&quot;</span>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">FLOAT64</span> <span class="o">=</span> <span class="s2">&quot;float64&quot;</span>
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="n">CATEGORY</span> <span class="o">=</span> <span class="s2">&quot;category&quot;</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="n">INT16</span> <span class="o">=</span> <span class="s2">"int16"</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="n">INT32</span> <span class="o">=</span> <span class="s2">"int32"</span> 
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="n">INT64</span> <span class="o">=</span> <span class="s2">"int64"</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">FLOAT32</span> <span class="o">=</span> <span class="s2">"float32"</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">FLOAT64</span> <span class="o">=</span> <span class="s2">"float64"</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="n">CATEGORY</span> <span class="o">=</span> <span class="s2">"category"</span>
 </span></code></pre></div>
 <h2 id="internal-methods">Internal Methods<a class="headerlink" href="#internal-methods" title="Permanent link">&para;</a></h2>
 <h3 id="_set_dstype-none"><code>_set_dstype() -&gt; None</code><a class="headerlink" href="#_set_dstype-none" title="Permanent link">&para;</a></h3>
@@ -2197,7 +2197,7 @@
 <li><code>CONTINUOUS</code>: If all variables are numeric  </li>
 <li><code>MIXED</code>: If variables are mixed types</li>
 </ul>
-<h3 id="_generate_random_namesseed-optionalint-none"><code>_generate_random_names(seed: Optional[int]) -&gt; None</code><a class="headerlink" href="#_generate_random_namesseed-optionalint-none" title="Permanent link">&para;</a></h3>
+<h3 id="_generate_random_namesseed-int-none-none"><code>_generate_random_names(seed: int | None) -&gt; None</code><a class="headerlink" href="#_generate_random_namesseed-int-none-none" title="Permanent link">&para;</a></h3>
 <p>Generates randomized external names for nodes using the format <code>X###NNNNNN</code> where:</p>
 <ul>
 <li><code>###</code> is a zero-padded random integer</li>
@@ -2344,10 +2344,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "search.highlight", "search.share", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "search.highlight", "search.share", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1061,7 +1061,7 @@
   <a href="#marginalsnode-parents-values_reqdfalse-tuple" class="md-nav__link">
     <span class="md-ellipsis">
       
-        marginals(node, parents, values_reqd=False) -&gt; Tuple
+        marginals(node, parents, values_reqd=False) -&gt; tuple
       
     </span>
   </a>
@@ -1072,7 +1072,7 @@
   <a href="#valuesnodes-tuplestr-npndarray" class="md-nav__link">
     <span class="md-ellipsis">
       
-        values(nodes: Tuple[str, ...]) -&gt; np.ndarray
+        values(nodes: tuple[str, ...]) -&gt; np.ndarray
       
     </span>
   </a>
@@ -1939,7 +1939,7 @@
   <a href="#marginalsnode-parents-values_reqdfalse-tuple" class="md-nav__link">
     <span class="md-ellipsis">
       
-        marginals(node, parents, values_reqd=False) -&gt; Tuple
+        marginals(node, parents, values_reqd=False) -&gt; tuple
       
     </span>
   </a>
@@ -1950,7 +1950,7 @@
   <a href="#valuesnodes-tuplestr-npndarray" class="md-nav__link">
     <span class="md-ellipsis">
       
-        values(nodes: Tuple[str, ...]) -&gt; np.ndarray
+        values(nodes: tuple[str, ...]) -&gt; np.ndarray
       
     </span>
   </a>
@@ -2234,7 +2234,7 @@
 <p>The <code>Pandas</code> class provides a concrete implementation of the Data interface using pandas DataFrames as the underlying data storage. This adapter is ideal for exploratory data analysis and moderate-sized datasets where pandas' rich functionality is beneficial.</p>
 <h2 id="class-definition">Class Definition<a class="headerlink" href="#class-definition" title="Permanent link">&para;</a></h2>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Pandas</span><span class="p">(</span><span class="n">Data</span><span class="p">):</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Data subclass which holds data in a Pandas dataframe.</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="sd">"""Data subclass which holds data in a Pandas dataframe.</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="sd">    Args:</span>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="sd">        df: Data provided as a Pandas dataframe.</span>
@@ -2242,7 +2242,7 @@
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="sd">    Attributes:</span>
 </span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="sd">        df: Original Pandas dataframe providing data.</span>
 </span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="sd">        dstype: Type of dataset (categorical/numeric/mixed).</span>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="sd">    &quot;&quot;&quot;</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="sd">    """</span>
 </span></code></pre></div>
 <h2 id="constructor">Constructor<a class="headerlink" href="#constructor" title="Permanent link">&para;</a></h2>
 <h3 id="__init__df-dataframe-none"><code>__init__(df: DataFrame) -&gt; None</code><a class="headerlink" href="#__init__df-dataframe-none" title="Permanent link">&para;</a></h3>
@@ -2279,10 +2279,10 @@
 - Memory-efficient loading for large files</p>
 <p><strong>Example:</strong>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># Load categorical data</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">data</span> <span class="o">=</span> <span class="n">Pandas</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">&quot;dataset.csv&quot;</span><span class="p">,</span> <span class="n">dstype</span><span class="o">=</span><span class="s2">&quot;categorical&quot;</span><span class="p">)</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">data</span> <span class="o">=</span> <span class="n">Pandas</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"dataset.csv"</span><span class="p">,</span> <span class="n">dstype</span><span class="o">=</span><span class="s2">"categorical"</span><span class="p">)</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># Load with custom separator and sample size</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">data</span> <span class="o">=</span> <span class="n">Pandas</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">&quot;data.tsv&quot;</span><span class="p">,</span> <span class="n">dstype</span><span class="o">=</span><span class="s2">&quot;mixed&quot;</span><span class="p">,</span> <span class="n">N</span><span class="o">=</span><span class="mi">10000</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39;</span><span class="se">\t</span><span class="s1">&#39;</span><span class="p">)</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">data</span> <span class="o">=</span> <span class="n">Pandas</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"data.tsv"</span><span class="p">,</span> <span class="n">dstype</span><span class="o">=</span><span class="s2">"mixed"</span><span class="p">,</span> <span class="n">N</span><span class="o">=</span><span class="mi">10000</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">'</span><span class="se">\t</span><span class="s1">'</span><span class="p">)</span>
 </span></code></pre></div></p>
 <h2 id="data-management">Data Management<a class="headerlink" href="#data-management" title="Permanent link">&para;</a></h2>
 <h3 id="set_nn-seednone-random_selectionfalse-none"><code>set_N(N, seed=None, random_selection=False) -&gt; None</code><a class="headerlink" href="#set_nn-seednone-random_selectionfalse-none" title="Permanent link">&para;</a></h3>
@@ -2313,7 +2313,7 @@
 <li>Updates sample DataFrame to reflect name changes</li>
 </ul>
 <h2 id="statistical-operations">Statistical Operations<a class="headerlink" href="#statistical-operations" title="Permanent link">&para;</a></h2>
-<h3 id="marginalsnode-parents-values_reqdfalse-tuple"><code>marginals(node, parents, values_reqd=False) -&gt; Tuple</code><a class="headerlink" href="#marginalsnode-parents-values_reqdfalse-tuple" title="Permanent link">&para;</a></h3>
+<h3 id="marginalsnode-parents-values_reqdfalse-tuple"><code>marginals(node, parents, values_reqd=False) -&gt; tuple</code><a class="headerlink" href="#marginalsnode-parents-values_reqdfalse-tuple" title="Permanent link">&para;</a></h3>
 <p>Computes marginal distributions for a node given its parents.</p>
 <p><strong>Arguments:</strong></p>
 <ul>
@@ -2332,7 +2332,7 @@
 <li>Handles continuous variables with binning strategies</li>
 <li>Optimized for sparse parent configurations</li>
 </ul>
-<h3 id="valuesnodes-tuplestr-npndarray"><code>values(nodes: Tuple[str, ...]) -&gt; np.ndarray</code><a class="headerlink" href="#valuesnodes-tuplestr-npndarray" title="Permanent link">&para;</a></h3>
+<h3 id="valuesnodes-tuplestr-npndarray"><code>values(nodes: tuple[str, ...]) -&gt; np.ndarray</code><a class="headerlink" href="#valuesnodes-tuplestr-npndarray" title="Permanent link">&para;</a></h3>
 <p>Returns the actual data values for specified nodes.</p>
 <p><strong>Arguments:</strong></p>
 <ul>
@@ -2344,7 +2344,7 @@
 </ul>
 <p><strong>Usage:</strong>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Get values for specific variables</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">subset</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">values</span><span class="p">((</span><span class="s2">&quot;var1&quot;</span><span class="p">,</span> <span class="s2">&quot;var2&quot;</span><span class="p">,</span> <span class="s2">&quot;var3&quot;</span><span class="p">))</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">subset</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">values</span><span class="p">((</span><span class="s2">"var1"</span><span class="p">,</span> <span class="s2">"var2"</span><span class="p">,</span> <span class="s2">"var3"</span><span class="p">))</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">subset</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>  <span class="c1"># (N, 3)</span>
 </span></code></pre></div></p>
 <h2 id="properties">Properties<a class="headerlink" href="#properties" title="Permanent link">&para;</a></h2>
@@ -2408,12 +2408,12 @@
 </ul>
 <h3 id="type-validation">Type Validation<a class="headerlink" href="#type-validation" title="Permanent link">&para;</a></h3>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># Dataset type is automatically determined</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">dstype</span> <span class="o">==</span> <span class="s2">&quot;categorical&quot;</span><span class="p">:</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;All variables are categorical&quot;</span><span class="p">)</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="k">elif</span> <span class="n">data</span><span class="o">.</span><span class="n">dstype</span> <span class="o">==</span> <span class="s2">&quot;continuous&quot;</span><span class="p">:</span>
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;All variables are numeric&quot;</span><span class="p">)</span>  
-</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="k">else</span><span class="p">:</span>  <span class="c1"># &quot;mixed&quot;</span>
-</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Mixed variable types detected&quot;</span><span class="p">)</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">dstype</span> <span class="o">==</span> <span class="s2">"categorical"</span><span class="p">:</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"All variables are categorical"</span><span class="p">)</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="k">elif</span> <span class="n">data</span><span class="o">.</span><span class="n">dstype</span> <span class="o">==</span> <span class="s2">"continuous"</span><span class="p">:</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"All variables are numeric"</span><span class="p">)</span>  
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="k">else</span><span class="p">:</span>  <span class="c1"># "mixed"</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"Mixed variable types detected"</span><span class="p">)</span>
 </span></code></pre></div>
 <h2 id="memory-management">Memory Management<a class="headerlink" href="#memory-management" title="Permanent link">&para;</a></h2>
 <h3 id="efficient-sampling">Efficient Sampling<a class="headerlink" href="#efficient-sampling" title="Permanent link">&para;</a></h3>
@@ -2445,7 +2445,7 @@
 <h2 id="integration-examples">Integration Examples<a class="headerlink" href="#integration-examples" title="Permanent link">&para;</a></h2>
 <h3 id="with-numpy-adapter">With NumPy Adapter<a class="headerlink" href="#with-numpy-adapter" title="Permanent link">&para;</a></h3>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Load and explore with Pandas</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">pandas_data</span> <span class="o">=</span> <span class="n">Pandas</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">&quot;data.csv&quot;</span><span class="p">,</span> <span class="n">dstype</span><span class="o">=</span><span class="s2">&quot;mixed&quot;</span><span class="p">)</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">pandas_data</span> <span class="o">=</span> <span class="n">Pandas</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"data.csv"</span><span class="p">,</span> <span class="n">dstype</span><span class="o">=</span><span class="s2">"mixed"</span><span class="p">)</span>
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">pandas_data</span><span class="o">.</span><span class="n">as_df</span><span class="p">()</span><span class="o">.</span><span class="n">describe</span><span class="p">())</span>
 </span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
 </span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="c1"># Convert to NumPy for computational efficiency</span>
@@ -2455,7 +2455,7 @@
 </span></code></pre></div>
 <h3 id="workflow-integration">Workflow Integration<a class="headerlink" href="#workflow-integration" title="Permanent link">&para;</a></h3>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># Load data</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">data</span> <span class="o">=</span> <span class="n">Pandas</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">&quot;experiment.csv&quot;</span><span class="p">,</span> <span class="n">dstype</span><span class="o">=</span><span class="s2">&quot;categorical&quot;</span><span class="p">)</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">data</span> <span class="o">=</span> <span class="n">Pandas</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"experiment.csv"</span><span class="p">,</span> <span class="n">dstype</span><span class="o">=</span><span class="s2">"categorical"</span><span class="p">)</span>
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
 </span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="c1"># Set up experiment parameters</span>
 </span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="n">data</span><span class="o">.</span><span class="n">set_N</span><span class="p">(</span><span class="mi">5000</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span> <span class="n">random_selection</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -2465,7 +2465,7 @@
 </span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="n">results</span> <span class="o">=</span> <span class="n">discovery_algorithm</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
 </span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>
 </span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="c1"># Save results</span>
-</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="n">data</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;experiment_sample.csv&quot;</span><span class="p">,</span> <span class="n">compress</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="n">data</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"experiment_sample.csv"</span><span class="p">,</span> <span class="n">compress</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </span></code></pre></div>
 
 
@@ -2569,10 +2569,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "search.highlight", "search.share", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "search.highlight", "search.share", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

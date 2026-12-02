@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1118,7 +1118,7 @@
   <a href="#uniquej_reqd-num_vals-tuplendarray-ndarray" class="md-nav__link">
     <span class="md-ellipsis">
       
-        unique(j_reqd, num_vals) -&gt; Tuple[ndarray, ndarray]
+        unique(j_reqd, num_vals) -&gt; tuple[ndarray, ndarray]
       
     </span>
   </a>
@@ -1224,7 +1224,7 @@
   <a href="#marginalsnode-parents-values_reqdfalse-tuple" class="md-nav__link">
     <span class="md-ellipsis">
       
-        marginals(node, parents, values_reqd=False) -&gt; Tuple
+        marginals(node, parents, values_reqd=False) -&gt; tuple
       
     </span>
   </a>
@@ -1933,7 +1933,7 @@
   <a href="#uniquej_reqd-num_vals-tuplendarray-ndarray" class="md-nav__link">
     <span class="md-ellipsis">
       
-        unique(j_reqd, num_vals) -&gt; Tuple[ndarray, ndarray]
+        unique(j_reqd, num_vals) -&gt; tuple[ndarray, ndarray]
       
     </span>
   </a>
@@ -2039,7 +2039,7 @@
   <a href="#marginalsnode-parents-values_reqdfalse-tuple" class="md-nav__link">
     <span class="md-ellipsis">
       
-        marginals(node, parents, values_reqd=False) -&gt; Tuple
+        marginals(node, parents, values_reqd=False) -&gt; tuple
       
     </span>
   </a>
@@ -2282,7 +2282,7 @@ sub-modules: <a href="../numpy_counting/">counting helpers</a> and
 as arguments, so patch targets such as <code>NumPy.MAX_BINCOUNT</code> are unchanged.</p>
 <h2 id="class-definition">Class Definition<a class="headerlink" href="#class-definition" title="Permanent link">&para;</a></h2>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">NumPy</span><span class="p">(</span><span class="n">Data</span><span class="p">):</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Concrete Data subclass which holds data in NumPy arrays.</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="sd">"""Concrete Data subclass which holds data in NumPy arrays.</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="sd">    Args:</span>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="sd">        data (ndarray): Data provided as a 2-D NumPy array.</span>
@@ -2293,7 +2293,7 @@ as arguments, so patch targets such as <code>NumPy.MAX_BINCOUNT</code> are uncha
 </span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="sd">        data (ndarray): The original data values.</span>
 </span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="sd">        sample (ndarray): Sample values of size N, rows possibly reordered.</span>
 </span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="sd">        categories: Categories for each categorical node.</span>
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="sd">    &quot;&quot;&quot;</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="sd">    """</span>
 </span></code></pre></div>
 <h2 id="constructor">Constructor<a class="headerlink" href="#constructor" title="Permanent link">&para;</a></h2>
 <h3 id="__init__data-dstype-col_valuesnone-none"><code>__init__(data, dstype, col_values=None) -&gt; None</code><a class="headerlink" href="#__init__data-dstype-col_valuesnone-none" title="Permanent link">&para;</a></h3>
@@ -2323,9 +2323,9 @@ as arguments, so patch targets such as <code>NumPy.MAX_BINCOUNT</code> are uncha
 - Optional DataFrame preservation for round-trip compatibility</p>
 <p><strong>Example:</strong>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># Convert from Pandas</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">pandas_data</span> <span class="o">=</span> <span class="n">Pandas</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">&quot;data.csv&quot;</span><span class="p">,</span> <span class="n">dstype</span><span class="o">=</span><span class="s2">&quot;categorical&quot;</span><span class="p">)</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">pandas_data</span> <span class="o">=</span> <span class="n">Pandas</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"data.csv"</span><span class="p">,</span> <span class="n">dstype</span><span class="o">=</span><span class="s2">"categorical"</span><span class="p">)</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">numpy_data</span> <span class="o">=</span> <span class="n">NumPy</span><span class="o">.</span><span class="n">from_df</span><span class="p">(</span><span class="n">pandas_data</span><span class="o">.</span><span class="n">as_df</span><span class="p">(),</span> 
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>                          <span class="n">dstype</span><span class="o">=</span><span class="s2">&quot;categorical&quot;</span><span class="p">,</span> 
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>                          <span class="n">dstype</span><span class="o">=</span><span class="s2">"categorical"</span><span class="p">,</span> 
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>                          <span class="n">keep_df</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </span></code></pre></div></p>
 <h2 id="high-performance-operations">High-Performance Operations<a class="headerlink" href="#high-performance-operations" title="Permanent link">&para;</a></h2>
@@ -2354,7 +2354,7 @@ as arguments, so patch targets such as <code>NumPy.MAX_BINCOUNT</code> are uncha
 </span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="n">order</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span><span class="n">N</span><span class="p">)</span>
 </span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">_sample</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sample</span><span class="p">[</span><span class="n">order</span><span class="p">]</span>
 </span></code></pre></div></p>
-<h3 id="uniquej_reqd-num_vals-tuplendarray-ndarray"><code>unique(j_reqd, num_vals) -&gt; Tuple[ndarray, ndarray]</code><a class="headerlink" href="#uniquej_reqd-num_vals-tuplendarray-ndarray" title="Permanent link">&para;</a></h3>
+<h3 id="uniquej_reqd-num_vals-tuplendarray-ndarray"><code>unique(j_reqd, num_vals) -&gt; tuple[ndarray, ndarray]</code><a class="headerlink" href="#uniquej_reqd-num_vals-tuplendarray-ndarray" title="Permanent link">&para;</a></h3>
 <p>Highly optimized unique value detection and counting.</p>
 <p><strong>Arguments:</strong></p>
 <ul>
@@ -2413,7 +2413,7 @@ as arguments, so patch targets such as <code>NumPy.MAX_BINCOUNT</code> are uncha
 <li>Consistent behavior across multiple calls with same seed</li>
 </ul>
 <h2 id="statistical-operations">Statistical Operations<a class="headerlink" href="#statistical-operations" title="Permanent link">&para;</a></h2>
-<h3 id="marginalsnode-parents-values_reqdfalse-tuple"><code>marginals(node, parents, values_reqd=False) -&gt; Tuple</code><a class="headerlink" href="#marginalsnode-parents-values_reqdfalse-tuple" title="Permanent link">&para;</a></h3>
+<h3 id="marginalsnode-parents-values_reqdfalse-tuple"><code>marginals(node, parents, values_reqd=False) -&gt; tuple</code><a class="headerlink" href="#marginalsnode-parents-values_reqdfalse-tuple" title="Permanent link">&para;</a></h3>
 <p>Efficient marginal computation using NumPy operations.</p>
 <p><strong>Implementation:</strong></p>
 <ul>
@@ -2479,9 +2479,9 @@ as arguments, so patch targets such as <code>NumPy.MAX_BINCOUNT</code> are uncha
 <h2 id="integration-examples">Integration Examples<a class="headerlink" href="#integration-examples" title="Permanent link">&para;</a></h2>
 <h3 id="high-performance-workflow">High-Performance Workflow<a class="headerlink" href="#high-performance-workflow" title="Permanent link">&para;</a></h3>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># Load and convert for performance</span>
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">pandas_data</span> <span class="o">=</span> <span class="n">Pandas</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">&quot;large_dataset.csv&quot;</span><span class="p">,</span> <span class="n">dstype</span><span class="o">=</span><span class="s2">&quot;categorical&quot;</span><span class="p">)</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">pandas_data</span> <span class="o">=</span> <span class="n">Pandas</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"large_dataset.csv"</span><span class="p">,</span> <span class="n">dstype</span><span class="o">=</span><span class="s2">"categorical"</span><span class="p">)</span>
 </span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="n">numpy_data</span> <span class="o">=</span> <span class="n">NumPy</span><span class="o">.</span><span class="n">from_df</span><span class="p">(</span><span class="n">pandas_data</span><span class="o">.</span><span class="n">as_df</span><span class="p">(),</span> 
-</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>                          <span class="n">dstype</span><span class="o">=</span><span class="s2">&quot;categorical&quot;</span><span class="p">)</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>                          <span class="n">dstype</span><span class="o">=</span><span class="s2">"categorical"</span><span class="p">)</span>
 </span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>
 </span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="c1"># Set large working sample efficiently</span>
 </span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="n">numpy_data</span><span class="o">.</span><span class="n">set_N</span><span class="p">(</span><span class="mi">100000</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span> <span class="n">random_selection</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -2505,8 +2505,8 @@ as arguments, so patch targets such as <code>NumPy.MAX_BINCOUNT</code> are uncha
 </span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>    <span class="n">result</span> <span class="o">=</span> <span class="n">algorithm</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">numpy_data</span><span class="p">)</span>
 </span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>    <span class="n">timing_results</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">start_time</span><span class="p">)</span>
 </span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>
-</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Mean runtime: </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">timing_results</span><span class="p">)</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">s&quot;</span><span class="p">)</span>
-</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Std deviation: </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">timing_results</span><span class="p">)</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">s&quot;</span><span class="p">)</span>
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Mean runtime: </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">timing_results</span><span class="p">)</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">s"</span><span class="p">)</span>
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Std deviation: </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">timing_results</span><span class="p">)</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">s"</span><span class="p">)</span>
 </span></code></pre></div>
 <h2 id="best-practices">Best Practices<a class="headerlink" href="#best-practices" title="Permanent link">&para;</a></h2>
 <h3 id="when-to-use-numpy-adapter">When to Use NumPy Adapter<a class="headerlink" href="#when-to-use-numpy-adapter" title="Permanent link">&para;</a></h3>
@@ -2626,10 +2626,10 @@ as arguments, so patch targets such as <code>NumPy.MAX_BINCOUNT</code> are uncha
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "search.highlight", "search.share", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "search.highlight", "search.share", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
