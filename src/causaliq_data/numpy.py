@@ -1,5 +1,6 @@
 # Data concrete implementation with data held in NumPy arrays
 
+import copy
 from gzip import BadGzipFile
 from math import prod
 from typing import Any, cast
@@ -14,6 +15,12 @@ from pandas.errors import EmptyDataError
 
 from causaliq_data import Data, DatasetType
 from causaliq_data.numpy_categories import category_codes, restore_categories
+from causaliq_data.numpy_checks import (
+    _check_from_df_args,
+    _check_numpy_marginals_args,
+    _check_read_args,
+    _check_set_N_args,
+)
 from causaliq_data.numpy_counting import (
     categorical_value_counts,
     combinations_from_binning,
@@ -129,26 +136,6 @@ class NumPy(Data):
         self.set_N(N=data.shape[0])
 
     @staticmethod
-    def _check_read_args(
-        filename: str, dstype: DatasetType, N: int | None
-    ) -> None:
-        """Check the argument types and values for `read`."""
-        if (
-            not isinstance(filename, str)
-            or (
-                N is not None
-                and (not isinstance(N, int) or isinstance(N, bool))
-            )
-            or (
-                not isinstance(dstype, (DatasetType, str))
-                or dstype not in {v for v in DatasetType}
-            )
-        ):
-            raise TypeError("Bad argument types for data.read")
-        if N is not None and N < 2:
-            raise ValueError("Bad argument values for data.read")
-
-    @staticmethod
     def _read_csv_to_df(
         filename: str, dstype: DatasetType, N: int | None
     ) -> DataFrame:
@@ -203,7 +190,7 @@ class NumPy(Data):
             FileNotFoundError: If file does not exist.
             FileFormatError: If format of file incorrect.
         """
-        cls._check_read_args(filename, dstype, N)
+        _check_read_args(filename, dstype, N)
 
         is_valid_path(filename)
 
@@ -213,30 +200,6 @@ class NumPy(Data):
         df = cls._read_csv_to_df(filename, dstype, N)
 
         return NumPy.from_df(df, dstype, keep_df=False)
-
-    @staticmethod
-    def _check_from_df_args(
-        df: DataFrame, dstype: DatasetType, keep_df: bool
-    ) -> None:
-        """Check the argument types and values for `from_df`."""
-        if (
-            not isinstance(df, DataFrame)
-            or not isinstance(keep_df, bool)
-            or (
-                not isinstance(dstype, (DatasetType, str))
-                or dstype not in {v for v in DatasetType}
-            )
-        ):
-            raise TypeError("NumPy.from_df() bad arg type")
-
-        dtypes = {df[c].dtype.__str__() for c in df.columns}
-        if (
-            len(df.columns) == 1
-            or len(df) == 1
-            or (dstype == "categorical" and dtypes != {"category"})
-            or (dstype == "continuous" and dtypes != {"float32"})
-        ):
-            raise ValueError("NumPy.from_df() bad arg value")
 
     @classmethod
     def from_df(
@@ -260,7 +223,7 @@ class NumPy(Data):
             ValueError: If illegal values in args or dataframe.
             FileFormatError: If format issues with dataframe.
         """
-        cls._check_from_df_args(df, dstype, keep_df)
+        _check_from_df_args(df, dstype, keep_df)
 
         # if keep_df is True:
         #     df = df.copy()
@@ -289,30 +252,6 @@ class NumPy(Data):
         data = df2.to_numpy(dtype=dtype)
 
         return NumPy(data, dstype, col_values)
-
-    @staticmethod
-    def _check_set_N_args(
-        N: int,
-        seed: int | None,
-        random_selection: bool,
-        n_rows: int,
-    ) -> None:
-        """Check the argument types and values for `set_N`."""
-        if (
-            not isinstance(N, int)
-            or isinstance(N, bool)
-            or not isinstance(random_selection, bool)
-            or seed is not None
-            and (not isinstance(seed, int) or isinstance(seed, bool))
-        ):
-            raise TypeError("NumPy.set_N() bad arg type")
-
-        if (
-            N < 1
-            or N > n_rows
-            or (seed is not None and (seed < 0 or seed > 100))
-        ):
-            raise ValueError("NumPy.set_N() bad arg value")
 
     def _select_sample(
         self, N: int, seed: int | None, random_selection: bool
@@ -395,12 +334,35 @@ class NumPy(Data):
             TypeError: If bad argument type.
             ValueError: If bad argument value.
         """
-        self._check_set_N_args(N, seed, random_selection, self.data.shape[0])
+        _check_set_N_args(N, seed, random_selection, self.data.shape[0])
 
         self._N = N
         self._sample = self._select_sample(N, seed, random_selection)
 
         self._set_sample_node_values()
+
+    def copy_working_state(self) -> "NumPy":
+        """Return an independent working copy over the same data array.
+
+        The copy shares this object's data array, so nothing is re-read or
+        copied for it, but it carries its own sample size, working sample
+        and per-column value counts. Two copies can therefore be sampled
+        and randomised independently, which is what lets several workflow
+        matrix jobs learn from one cached dataset in parallel.
+
+        The copy starts as if it had just been read: its working sample is
+        the whole data array and its value counts are empty, so call
+        :meth:`set_N` before use. Callers must treat the shared data array
+        as read-only, as every copy sees a change made in place.
+
+        Returns:
+            NumPy: New data object sharing this object's data array.
+        """
+        clone = copy.copy(self)
+        clone._N = self.data.shape[0]
+        clone._sample = self.data
+        clone._node_values = {}
+        return clone
 
     def _update_sample(
         self,
@@ -470,19 +432,6 @@ class NumPy(Data):
         )
 
         return combos, counts
-
-    @staticmethod
-    def _check_numpy_marginals_args(
-        node: str, parents: dict, values_reqd: bool
-    ) -> None:
-        """Check the argument types for `marginals`."""
-        if (
-            not isinstance(node, str)
-            or not isinstance(parents, dict)
-            or not all([isinstance(p, list) for p in parents.values()])
-            or not isinstance(values_reqd, bool)
-        ):
-            raise TypeError("NumPy.marginals() bad arg type")
 
     def _marginal_nodes(self, node: str, parents: dict) -> tuple:
         """Return the nodes (external names) for which marginals required."""
@@ -576,7 +525,7 @@ class NumPy(Data):
             TypeError: For bad argument types.
             ValueError: For bad argument values.
         """
-        self._check_numpy_marginals_args(node, parents, values_reqd)
+        _check_numpy_marginals_args(node, parents, values_reqd)
 
         # determine nodes (external names) for which marginals required
 

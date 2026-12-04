@@ -8,7 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- Nothing yet
+- **`NumPy.copy_working_state()`** - returns an independent working copy
+  over the same data array, with its own sample size, working sample and
+  value counts, so two callers can sample and randomise one cached
+  dataset without disturbing each other
 
 ### Changed
 - Python 3.14 is now supported and tested in CI, and the default development
