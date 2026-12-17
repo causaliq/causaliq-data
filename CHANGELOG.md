@@ -26,6 +26,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **NumPy marginals dtype** - `NumPy.marginals()` now builds single-node
+  marginal counts with explicit `int32`, matching the parent-combination
+  path, the Pandas adapter and the legacy Windows behaviour. Previously
+  `dtype=int` produced `int64` on Windows under NumPy 2.
 - **Documentation build** - the `docs` extra pins `mkdocstrings==1.0.8` and
   `mkdocstrings-python==2.0.11` for Python 3.11 and later. `mkdocstrings`
   0.30.1 failed to render any page because `pymdown-extensions`, which

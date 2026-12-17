@@ -448,7 +448,7 @@ class NumPy(Data):
     ) -> tuple[ndarray, tuple | None]:
         """Return marginals counts and row values for a single node."""
         counts = array(
-            [[c] for c in self.node_values[node].values()], dtype=int
+            [[c] for c in self.node_values[node].values()], dtype="int32"
         )
 
         rowval = None

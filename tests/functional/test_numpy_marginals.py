@@ -106,7 +106,7 @@ def check(args, results, data):
     # assert results have correct types and match expected
 
     assert isinstance(results[0], ndarray)
-    assert results[0].dtype in ["int32", "int64"]  # Platform/version agnostic
+    assert results[0].dtype == "int32"
 
     # Check shape and maxcol returned by old marginals
 
@@ -559,7 +559,7 @@ def test_numpy_marginals_force_slow_path(monkeypatch):
 
     # Verify it returns valid results
     assert isinstance(results[0], ndarray)
-    assert results[0].dtype in ["int32", "int64"]
+    assert results[0].dtype == "int32"
 
 
 # Test randomise_names with bad argument type (line 400)
@@ -661,7 +661,7 @@ def test_numpy_marginals_slow_path():
 
     # Just verify it returns valid results
     assert isinstance(results[0], ndarray)
-    assert results[0].dtype in ["int32", "int64"]
+    assert results[0].dtype == "int32"
     assert len(results) == 4  # counts, maxcol, rowval, colval
 
 
